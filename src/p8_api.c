@@ -1013,6 +1013,54 @@ static int p8_time(lua_State *L) {
     return 1;
 }
 
+static void __attribute__((optimize("O0"))) spini(int max, int step) {
+    for (int i = 0; i < max; i += step) {
+        // pass
+    }
+}
+
+static void __attribute__((optimize("O0"))) spinf(float max, float step) {
+    for (float i = 0; i < max; i += step) {
+        // pass
+    }
+}
+
+static void __attribute__((optimize("O0"))) spind(double max, double step) {
+    for (double i = 0; i < max; i += step) {
+        // pass
+    }
+}
+
+static int p8_spini(lua_State *L) {
+    int max = (int)luaL_checknumber(L, 1);
+    int step = 1;
+    if (lua_isnumber(L, 2)) {
+        step = (int)lua_tonumber(L, 2);
+    }
+    spini(max, step);
+    return 0;
+}
+
+static int p8_spinf(lua_State *L) {
+    float max = (float)luaL_checknumber(L, 1);
+    float step = 1;
+    if (lua_isnumber(L, 2)) {
+        step = (float)lua_tonumber(L, 2);
+    }
+    spinf(max, step);
+    return 0;
+}
+
+static int p8_spind(lua_State *L) {
+    double max = (double)luaL_checknumber(L, 1);
+    double step = 1;
+    if (lua_isnumber(L, 2)) {
+        step = (double)lua_tonumber(L, 2);
+    }
+    spind(max, step);
+    return 0;
+}
+
 static int p8_stat(lua_State *L) {
     int n = (int)luaL_checkinteger(L, 1);
     switch (n) {
@@ -1884,6 +1932,9 @@ void p8_register_api(lua_State *L) {
     // System
     lua_register(L, "time", p8_time);
     lua_register(L, "t", p8_time);
+    lua_register(L, "spini", p8_spini);
+    lua_register(L, "spinf", p8_spinf);
+    lua_register(L, "spind", p8_spind);
     lua_register(L, "stat", p8_stat);
     lua_register(L, "printh", p8_printh);
     lua_register(L, "stop", p8_stop);
